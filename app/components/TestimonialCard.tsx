@@ -9,19 +9,19 @@ interface TestimonialProps {
 
 const TestimonialCard: React.FC<TestimonialProps> = ({ name, role, content, rating }) => {
     return (
-        <div className="bg-white p-8 rounded-3xl border border-green-50 shadow-sm relative group hover:bg-green-600 transition-colors duration-500">
+        <div className="bg-white p-10 rounded-[40px] border border-forest-50 shadow-premium relative group hover:bg-forest-700 transition-all duration-700 hover:-translate-y-2">
             {/* Quote Icon */}
-            <div className="absolute top-6 right-8 text-green-100 group-hover:text-green-500/30 transition-colors">
-                <svg className="w-12 h-12 fill-current" viewBox="0 0 24 24">
+            <div className="absolute top-10 right-10 text-forest-100 group-hover:text-forest-400/20 transition-colors">
+                <svg className="w-16 h-16 fill-current" viewBox="0 0 24 24">
                     <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                 </svg>
             </div>
 
-            <div className="flex gap-1 mb-6">
+            <div className="flex gap-1.5 mb-8">
                 {[...Array(5)].map((_, i) => (
                     <svg
                         key={i}
-                        className={`w-5 h-5 ${i < rating ? "text-earth-400" : "text-green-100"}`}
+                        className={`w-5 h-5 ${i < rating ? "text-amber-400" : "text-forest-100"}`}
                         fill="currentColor"
                         viewBox="0 0 20 20"
                     >
@@ -30,17 +30,17 @@ const TestimonialCard: React.FC<TestimonialProps> = ({ name, role, content, rati
                 ))}
             </div>
 
-            <p className="text-lg text-green-900 font-medium italic mb-8 group-hover:text-white transition-colors leading-relaxed">
+            <p className="text-xl text-forest-800 font-bold italic mb-10 group-hover:text-white transition-colors leading-relaxed tracking-tight">
                 "{content}"
             </p>
 
-            <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center font-bold text-green-600 group-hover:bg-white transition-colors">
+            <div className="flex items-center gap-5 pt-8 border-t border-forest-50/50 group-hover:border-white/10 transition-colors">
+                <div className="w-14 h-14 bg-forest-100 rounded-2xl flex items-center justify-center font-black text-xl text-forest-700 group-hover:bg-white group-hover:text-forest-700 transition-all group-hover:rotate-6 shadow-sm">
                     {name.charAt(0)}
                 </div>
                 <div>
-                    <h4 className="font-bold text-green-950 group-hover:text-white transition-colors">{name}</h4>
-                    <p className="text-sm text-green-900/40 group-hover:text-green-50/50 transition-colors">{role}</p>
+                    <h4 className="font-black text-lg text-forest-800 group-hover:text-white transition-colors tracking-tight">{name}</h4>
+                    <p className="text-sm font-bold text-forest-900/40 group-hover:text-forest-100/50 transition-colors uppercase tracking-widest">{role}</p>
                 </div>
             </div>
         </div>
